@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Invitation - Sucii</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #e8dfd0;
+  color: #382c20;
+  font-family: 'Poppins', sans-serif;
+}
+
+.page {
+  max-width: 480px;
+  margin: auto;
+  background: #f8f3e9;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.cover {
+  min-height: 100vh;
+  background:
+    linear-gradient(#20190c88,#20190c99),
+    url('https://images.unsplash.com/photo-1513151233558-d860c5398176?w=1000')
+    center/cover;
+  color: #f8edda;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.small {
+  letter-spacing: 5px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 55px;
+  font-weight: 500;
+  margin: 25px 0;
+}
+
+.cover p {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.open-btn {
+  margin-top: 40px;
+  padding: 14px 30px;
+  background: #d6bd8a;
+  color: #302417;
+  border: none;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+section {
+  padding: 65px 28px;
+  text-align: center;
+}
+
+.line {
+  width: 55px;
+  height: 1px;
+  background: #a68b5c;
+  margin: 20px auto;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.italic {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #967a50;
+}
+
+.description {
+  font-size: 12px;
+  line-height: 2;
+  color: #756b5d;
+  margin-top: 22px;
+}
+
+.name {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  color: #9c7b45;
+  margin: 20px 0;
+}
+
+.date-box {
+  border: 1px solid #c8b48e;
+  padding: 28px 15px;
+  margin-top: 30px;
+}
+
+.date-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 55px;
+  font-weight: 400;
+}
+
+.date-box p {
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.details {
+  background: #eee5d5;
+}
+
+.detail-item {
+  margin: 25px 0;
+}
+
+.detail-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.countdown div {
+  background: #413324;
+  color: #f6ead5;
+  padding: 15px 10px;
+  min-width: 65px;
+}
+
+.countdown strong {
+  display: block;
+  font-size: 23px;
+  font-family: 'Playfair Display', serif;
+}
+
+.countdown span {
+  font-size: 9px;
+}
+
+.rsvp {
+  background: #413324;
+  color: #f7eddd;
+}
+
+.rsvp p {
+  font-size: 12px;
+  line-height: 2;
+  margin: 20px 0;
+}
+
+.rsvp input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #c8b48e;
+  background: transparent;
+  color: white;
+  margin: 8px 0;
+  font-family: inherit;
+}
+
+.rsvp input::placeholder {
+  color: #ddd0bd;
+}
+
+.rsvp button {
+  padding: 14px 25px;
+  background: #d6bd8a;
+  border: none;
+  margin-top: 15px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  color: #967a50;
+}
+
+.hidden {
+  display: none;
+}
+
+.music-control {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #413324;
+  color: #f8edda;
+  border: 1px solid #d6bd8a;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  z-index: 1000;
+}
+
+/* YouTube player */
+#youtubePlayer {
+  position: fixed;
+  width: 200px;
+  height: 200px;
+  left: 0;
+  bottom: 0;
+  opacity: 0.01;
+  pointer-events: none;
+  z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <p class="small">A Special Birthday Celebration</p>
+  <h1>Sucii's<br>Birthday</h1>
+  <div class="line"></div>
+  <p>28 AUGUST 2027</p>
+  <button class="open-btn" onclick="openInvitation()">
+    OPEN INVITATION ✦
+  </button>
+</div>
+
+<!-- MAIN INVITATION -->
+<div id="invitation" class="hidden">
+
+<section>
+  <p class="small">YOU ARE INVITED TO</p>
+  <div class="line"></div>
+  <p class="italic">A day to remember,</p>
+  <h2>Let's Celebrate!</h2>
+
+  <p class="description">
+    With great joy and happiness, we invite
+    you to join us in celebrating
+    a very special birthday.
+  </p>
+
+  <div class="name">Sucii</div>
+
+  <p class="description">
+    Your presence will make this day
+    even more beautiful.
+  </p>
+</section>
+
+<section class="details">
+  <p class="small">SAVE THE DATE</p>
+  <div class="line"></div>
+
+  <div class="date-box">
+    <p>SATURDAY</p>
+    <h3>28</h3>
+    <p>AUGUST 2027</p>
+  </div>
+
+  <div class="detail-item">
+    <h3>Birthday Party</h3>
+    <p class="description">
+      A simple celebration filled with
+      happiness, laughter, and beautiful memories.
+    </p>
+  </div>
+
+  <div class="detail-item">
+    <h3>Time & Location</h3>
+    <p class="description">
+      Time: 2:00 PM<br>
+      Location: Kaliwulu
+    </p>
+  </div>
+</section>
+
+<section>
+  <p class="small">COUNTING THE DAYS</p>
+  <h2>Until the Celebration</h2>
+  <div class="line"></div>
+
+  <div class="countdown">
+    <div><strong id="days">00</strong><span>DAYS</span></div>
+    <div><strong id="hours">00</strong><span>HOURS</span></div>
+    <div><strong id="minutes">00</strong><span>MINUTES</span></div>
+    <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+</section>
+
+<section class="rsvp">
+  <p class="small">KINDLY RESPOND</p>
+  <h2>Will You Come?</h2>
+
+  <p>
+    Your presence would mean so much
+    and make this special day even more memorable.
+    Please confirm your attendance!
+  </p>
+
+  <input type="text" id="guestName" placeholder="Your Name">
+
+  <button onclick="sendRSVP()">
+    CONFIRM ATTENDANCE →
+  </button>
+</section>
+
+<footer>
+  <div class="line"></div>
+  <p>With Love,</p>
+  <h2>Sucii</h2>
+  <p>Thank you for being part of my special day.</p>
+  <p style="font-size:12px;margin-top:25px;">
+    ✦ 28 · 08 · 2027 ✦
+  </p>
+</footer>
+
+</div>
+</div>
+
+<!-- YOUTUBE PLAYER -->
+<div id="youtubePlayer"></div>
+
+<button class="music-control" id="musicButton"
+onclick="toggleMusic()">♫</button>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player = null;
+let musicReady = false;
+let isPlaying = false;
+let musicWantsPlay = false;
+let musicError = false;
+
+const videoID = "rOXbPkYEIgk";
+
+// CREATE YOUTUBE PLAYER
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('youtubePlayer', {
+    height: '200',
+    width: '200',
+    videoId: videoID,
+
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      playsinline: 1,
+      loop: 1,
+      playlist: videoID,
+      enablejsapi: 1
+    },
+
+    events: {
+      onReady: function() {
+        musicReady = true;
+
+        // Play automatically if invitation was already opened
+        if (musicWantsPlay) {
+          player.playVideo();
+        }
+      },
+
+      onStateChange: function(event) {
+        if (event.data === YT.PlayerState.PLAYING) {
+          isPlaying = true;
+          musicWantsPlay = false;
+          document.getElementById("musicButton").innerText = "♫";
+        }
+
+        if (
+          event.data === YT.PlayerState.PAUSED ||
+          event.data === YT.PlayerState.ENDED
+        ) {
+          isPlaying = false;
+          document.getElementById("musicButton").innerText = "♪";
+        }
+      },
+
+      onError: function(event) {
+        musicError = true;
+        isPlaying = false;
+        document.getElementById("musicButton").innerText = "▶";
+        console.log("YouTube error:", event.data);
+      }
+    }
+  });
+}
+
+// OPEN INVITATION
+function openInvitation() {
+  document.getElementById("cover").style.display = "none";
+  document.getElementById("invitation").classList.remove("hidden");
+  document.getElementById("musicButton").style.display = "block";
+
+  musicWantsPlay = true;
+
+  if (musicReady && player) {
+    player.playVideo();
+  }
+}
+
+// MUSIC BUTTON
+function toggleMusic() {
+  if (musicError) {
+    window.open(
+      "https://www.youtube.com/watch?v=" + videoID,
+      "_blank"
+    );
+    return;
+  }
+
+  if (!musicReady || !player) {
+    musicWantsPlay = !musicWantsPlay;
+    return;
+  }
+
+  if (isPlaying) {
+    musicWantsPlay = false;
+    player.pauseVideo();
+  } else {
+    musicWantsPlay = true;
+    player.playVideo();
+  }
+}
+
+// COUNTDOWN
+const birthday = new Date(
+  "August 28, 2027 00:00:00+07:00"
+).getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = birthday - now;
+
+  if (distance <= 0) {
+    document.getElementById("days").innerText = "00";
+    document.getElementById("hours").innerText = "00";
+    document.getElementById("minutes").innerText = "00";
+    document.getElementById("seconds").innerText = "00";
+    return;
+  }
+
+  document.getElementById("days").innerText =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  document.getElementById("hours").innerText =
+    Math.floor((distance % (1000 * 60 * 60 * 24)) /
+    (1000 * 60 * 60));
+
+  document.getElementById("minutes").innerText =
+    Math.floor((distance % (1000 * 60 * 60)) /
+    (1000 * 60));
+
+  document.getElementById("seconds").innerText =
+    Math.floor((distance % (1000 * 60)) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// WHATSAPP RSVP
+function sendRSVP() {
+  const name = document.getElementById("guestName").value.trim();
+
+  if (!name) {
+    alert("Please enter your name first!");
+    return;
+  }
+
+  const message =
+    "Hello Sucii! My name is " + name +
+    ". I would like to confirm my attendance at your birthday party on August 28, 2027. Happy Birthday!";
+
+  const phone = "6283843123046";
+
+  window.open(
+    "https://wa.me/" + phone + "?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
